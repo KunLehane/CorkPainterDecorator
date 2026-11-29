@@ -13,7 +13,25 @@
     "tel": "+353894704697"
   },
   "footerLinks": [
-    { "text": "Get a Written Quote", "href": "/quote/", "afterHeading": "Useful Links" },
-    { "text": "FAQ", "href": "/faq/", "afterHeading": "Useful Links" }
+    {
+      "text": "Get a Written Quote",
+      "href": "/quote/",
+      "afterHeading": "Useful Links"
+    },
+    {
+      "text": "FAQ",
+      "href": "/faq/",
+      "afterHeading": "Useful Links"
+    },
+    {
+      "text": "Bathroom Painting",
+      "href": "/bathroom-painting/",
+      "afterHeading": "Services"
+    },
+    {
+      "text": "House Painting",
+      "href": "/house-painting/",
+      "afterHeading": "Services"
+    }
   ]
 }
