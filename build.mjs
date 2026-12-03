@@ -10,6 +10,7 @@ const GA4_ID='G-7SHFZ06M92';
 const GA4=`<!-- Google tag (gtag.js) --><script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_ID}');</script>`;
 const addGA4=h=>h.includes(GA4_ID)?h:h.replace(/<head(\s[^>]*)?>/i,m=>m+GA4);
 const FAVICONS='<link rel="icon" href="/favicon.svg" type="image/svg+xml">';
+const reviewStyle='<link rel="stylesheet" href="/customer-reviews.css?v=20261203">';
 const head='<link rel="stylesheet" href="/navigation.css?v=20261020p"><script src="/navigation.js?v=20261020p" defer></script><script src="/cta-card.js?v=20261020p" defer></script><link rel="stylesheet" href="/painter-clone.css?v=20261020p">'+FAVICONS+GOOGLE_VERIFICATION;
 const SITE_URL='https://corkpainterdecorator.ie';
 const pages=await withContent(JSON.parse(await fs.readFile('src/pages.json','utf8')));
@@ -27,7 +28,7 @@ for(const p of pages){
  const html=`<!doctype html><html lang="en-IE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(title)}</title><meta name="description" content="${escape(p.description)}"><link rel="canonical" href="${SITE_URL}${p.path}"><meta property="og:title" content="${escape(title)}"><meta property="og:description" content="${escape(p.description)}"><meta property="og:url" content="${SITE_URL}${p.path}">${p.styles}<link rel="stylesheet" href="/site.css?v=20261020p"><script src="/site.js?v=20261020p" defer></script></head><body class="${escape(p.bodyClass)}"><a class="mft-skip" href="#content">Skip to content</a>${header}${content}${footer}</body></html>`;
  const withRobots=p.noindex?html.replace('</head>','<meta name="robots" content="noindex,follow"></head>'):html;
  const result=p.image?withRobots.replace('</head>',`<meta property="og:image" content="${SITE_URL}${escape(p.image)}"><meta name="twitter:card" content="summary_large_image"></head>`):withRobots;
- await fs.writeFile(target,addGA4(stripConsent(result.replace('</head>',head+'</head>'))));
+ await fs.writeFile(target,addGA4(stripConsent(result.replace('</head>',head+(p.path==='/'?reviewStyle:'')+'</head>'))));
 }
 // Cloudflare Pages serves /404.html for unknown paths.
 await fs.copyFile('dist/404/index.html','dist/404.html');
