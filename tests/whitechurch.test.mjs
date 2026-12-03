@@ -21,8 +21,10 @@ test('Whitechurch reuses the existing comparison grid after the bedroom on both 
     assert.ok(!bathroom.includes('\u2014'));
   }
 });
-test('homepage and portfolio index link to a labelled Whitechurch comparison', async () => {
-  for (const file of ['index.html', 'our-work.html']) {
+test('portfolio retains the Whitechurch feature removed from the homepage', async () => {
+  const homepage = await fs.readFile('src/pages/index.html', 'utf8');
+  assert.ok(!homepage.includes('pcd-whitechurch-feature'));
+  for (const file of ['our-work.html']) {
     const html = await fs.readFile(`src/pages/${file}`, 'utf8');
     const section = html.match(/<section class="pcd-proof pcd-whitechurch-feature"[\s\S]*?<\/section>/)?.[0];
     assert.ok(section, `${file} needs a Whitechurch feature`);
